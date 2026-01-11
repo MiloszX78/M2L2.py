@@ -1,0 +1,53 @@
+import os
+import random
+import discord
+from discord.ext import commands
+import random
+import requests
+
+
+intests = discord.Intents.default()
+intests.message_content = True
+
+bot = commands.Bot(command_prefix="!", intents=intests)
+
+def smieciarka(nazwa: str):
+    if nazwa in ("nakretka", "butelka", "plastikowe widelce", "krzesło plastikowe"):
+        rodzaj = "plastik"
+    elif nazwa in ("gazeta", "zeszyt", "papier toaletowy", "ulotka reklamowa"):
+        rodzaj = "papier" 
+    elif nazwa in ("puszka", "folia aluminiowa", "sprężyna", "nóż stalowy"):
+        rodzaj = "metal"
+    elif nazwa in ("szklanka", "butelka szklana", "słoik", "okno"):
+        rodzaj = "szkło"
+    else:
+        rodzaj = "nieznany przedmiot"
+
+    komunikat = decyduj(rodzaj)
+    print(komunikat)
+    return rodzaj
+
+def decyduj(smiec: str):
+    if smiec == "plastik":
+        return "Wrzuć do pojemnika na plastik"
+    elif smiec == "papier":
+        return "Wrzuć do pojemnika na papier"
+    elif smiec == "metal":
+        return "Wrzuć do pojemnika na metal"
+    elif smiec == "szkło":
+        return "Wrzuć do pojemnika na szkło"
+    else:
+        return "Nieznany"
+@bot.command()
+async def recygling(ctx, *args):
+    
+    lista_smieci = list(args)
+
+    for smiec in lista_smieci:
+        rodzaj_smieci = smieciarka(smiec)
+        decyzja = decyduj(rodzaj_smieci)
+        await ctx.send(f"{smiec}: {decyzja}")
+
+
+
+bot.run("MTQ1ODQ1MDQzMTg2ODAxMDcwMA.GLlpEj.EozO6-C6k96iEdMwDPq4-HP1TZL9fPqpjhfsdA")
